@@ -1,10 +1,9 @@
 from sqlalchemy import create_engine
-from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
+#import and load from .env file
 import os
 from dotenv import load_dotenv
-
-#to make database url go to .env file for easy conversion and security
 load_dotenv()
 DATABASE_URL = os.getenv("DATABASE_URL")
 
@@ -15,7 +14,7 @@ engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 #base class that data models/tables will inherit from 
-Base = declarative_base()
+Base = DeclarativeBase()
 
 #yields database session
 def get_db_books():
