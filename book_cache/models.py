@@ -1,4 +1,4 @@
-#how to structure table look in postgreSQL
+#how to structure table look in postgreSQL for postgres database
 from .database import Base
 from sqlalchemy import Column, Integer, String
 from pydantic import BaseModel, ConfigDict
