@@ -1,5 +1,4 @@
 #Defines data shape that the client sends in the HTTP request body
-
 from pydantic import BaseModel, ConfigDict
 from typing import Optional
 

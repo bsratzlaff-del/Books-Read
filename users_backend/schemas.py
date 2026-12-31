@@ -1,15 +1,24 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
+from datetime import date
 from typing import Optional
 
-from fastapi import FastAPI
-from schemas import BookRecieveSchema
-
 #importing from book_cache/schemas.py
-class UserBooksPayload(BaseModel):
-    title: str
+class CacheBook(BaseModel):
+    id: int
+    title: str | None = None
     isbn: str
-    author: str
+    author: str | None = None
     year_publish: Optional[int] = None
 
-#connects from main.py to this backend
 
+class UserCreate(BaseModel):
+    email: str
+    password: str
+    birth_date: date | None = None
+
+class UserResponse(BaseModel):
+    id: int
+    email: str
+    birth_date: date | None = None
+
+    model_config = ConfigDict(from_attributes=True)
