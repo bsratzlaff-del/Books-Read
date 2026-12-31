@@ -15,7 +15,8 @@ engine = create_engine(USERS_DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 #Base class that data models/tables will inherit from
-Base = DeclarativeBase()
+class Base(DeclarativeBase):
+    pass
 
 #yields database selection
 def get_db_users():
